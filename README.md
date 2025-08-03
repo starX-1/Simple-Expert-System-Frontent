@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+# 🧠 Diabetes Prediction Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a **React** frontend application that interacts with a hosted **Flask API** to predict diabetes risk levels using BMI and Blood Pressure inputs.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- Input form for BMI and Blood Pressure
+- Sends data to the Flask API for prediction
+- Displays:
+  - Predicted risk score
+  - Risk category (e.g., Low, Moderate, High)
+  - Explanation of how the prediction was made
 
-### `npm start`
+## 🌐 Hosted API
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Make sure your Flask API is hosted (e.g., PythonAnywhere) and update your React code with the correct endpoint:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```js
+const API_URL = "https://yourusername.pythonanywhere.com/predict";
+```
 
-### `npm test`
+## 📦 Getting Started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Clone the Repository
 
-### `npm run build`
+```bash
+git clone https://github.com/yourusername/diabetes-frontend.git
+cd diabetes-frontend
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Install Dependencies
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Start the App
 
-### `npm run eject`
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Visit `http://localhost:3000` to use the app.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🧪 How It Works
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- User inputs:
+  - BMI (Body Mass Index)
+  - Blood Pressure
+- The app sends a POST request like this:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```json
+{
+  "bmi": 26.5,
+  "bp": 75
+}
+```
 
-## Learn More
+- API Response:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```json
+{
+  "coefficients": {
+    "BMI": 0.73,
+    "BloodPressure": 0.2
+  },
+  "contributions": {
+    "BMI": 7.31,
+    "BloodPressure": 12.84
+  },
+  "intercept": 83.76,
+  "prediction": 103.91,
+  "risk": "Moderate",
+  "explanation": "Your predicted diabetes risk score is 103.91. BMI contributed 7.31 and BloodPressure contributed 12.84 to this prediction. The base risk score is 83.76. This places you in the 'Moderate' risk category."
+}
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The app displays the `prediction`, `risk`, and `explanation` to the user.
 
-### Code Splitting
+## 🛠 Built With
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React
+- Axios
